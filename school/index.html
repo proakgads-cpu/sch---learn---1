@@ -20,9 +20,11 @@
   fbq('init', '1559365606212848');
   fbq('track', 'PageView');
   </script>
-  <noscript><img height="1" width="1" style="display:none"
-  src="https://www.facebook.com/tr?id=1559365606212848&ev=PageView&noscript=1"
-  /></noscript>
+  <noscript>
+    <img height="1" width="1" style="display:none"
+      src="https://www.facebook.com/tr?id=1559365606212848&ev=PageView&noscript=1"
+      alt="">
+  </noscript>
   <!-- End Meta Pixel Code -->
 
   <style>
@@ -74,10 +76,11 @@
     }
 
     .brand-mark {
-      width: clamp(56px, 14vw, 72px);
+      width: clamp(58px, 15vw, 76px);
       aspect-ratio: 1;
       display: grid;
       place-items: center;
+      overflow: hidden;
       border: 1px solid rgba(101,224,192,.5);
       border-radius: 22px;
       background: linear-gradient(145deg, rgba(101,224,192,.18), rgba(255,255,255,.04));
@@ -86,6 +89,13 @@
       font-size: clamp(20px, 6vw, 27px);
       font-weight: 800;
       letter-spacing: -2px;
+    }
+
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
     }
 
     .eyebrow {
@@ -266,9 +276,17 @@
 <body>
   <main class="page">
     <section class="content" aria-labelledby="page-title">
-      <div class="brand-mark" aria-hidden="true">SL</div>
+      <div class="brand-mark">
+        <img
+          src="school.jpg"
+          alt="School of Learning logo"
+          onerror="this.style.display='none'; this.parentElement.textContent='SL';"
+        >
+      </div>
+
       <p class="eyebrow">Learn • Understand • Stay Aware</p>
       <h1 id="page-title">School of Learning</h1>
+
       <p class="intro">
         Explore stock market basics and financial concepts through clear,
         educational content made for learners across India.
@@ -319,14 +337,14 @@
     const joinButton = document.getElementById("joinButton");
     const countdown = document.getElementById("countdown");
 
-    // CTA click par Subscribe event fire hota hai.
-    // CTA link turant Telegram kholta hai; countdown apna kaam jaari rakhta hai.
+    // CTA par Subscribe event fire hota hai. Countdown chalta rehta hai.
     joinButton.addEventListener("click", function () {
       if (typeof window.fbq === "function") {
         window.fbq("track", "Subscribe");
       }
     });
 
+    // 5-second auto redirect; is redirect par koi event fire nahi hota.
     let secondsLeft = 5;
     const redirectTimer = window.setInterval(function () {
       secondsLeft -= 1;
