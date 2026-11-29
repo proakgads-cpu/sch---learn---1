@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1420">
+  <meta name="description" content="Explore stock market concepts and financial awareness through educational content from School of Learning.">
+  <title>School of Learning | Stock Market Education</title>
+
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1559365606212848');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=1559365606212848&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1420;
+      --text: #f3f7fa;
+      --muted: #a8b6c2;
+      --mint: #65e0c0;
+      --line: rgba(255,255,255,.12);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    body {
+      min-height: 100svh;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 12% 10%, rgba(58,160,156,.18), transparent 40%),
+        radial-gradient(ellipse at 90% 88%, rgba(66,105,155,.16), transparent 38%),
+        var(--bg);
+    }
+
+    .page {
+      min-height: 100svh;
+      min-height: 100dvh;
+      width: 100%;
+      display: grid;
+      place-items: center;
+      padding: max(14px, env(safe-area-inset-top)) 18px max(12px, env(safe-area-inset-bottom));
+    }
+
+    .content {
+      width: min(100%, 430px);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(10px, 2.2vh, 18px);
+    }
+
+    .brand-mark {
+      width: clamp(56px, 14vw, 72px);
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(101,224,192,.5);
+      border-radius: 22px;
+      background: linear-gradient(145deg, rgba(101,224,192,.18), rgba(255,255,255,.04));
+      box-shadow: 0 0 38px rgba(101,224,192,.13);
+      color: var(--mint);
+      font-size: clamp(20px, 6vw, 27px);
+      font-weight: 800;
+      letter-spacing: -2px;
+    }
+
+    .eyebrow {
+      margin: 0;
+      color: var(--mint);
+      font-size: 11px;
+      font-weight: 750;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 100%;
+      font-size: clamp(30px, 8vw, 43px);
+      line-height: 1.03;
+      letter-spacing: -.045em;
+    }
+
+    .intro {
+      margin: 0;
+      max-width: 36ch;
+      color: var(--muted);
+      font-size: clamp(14px, 3.8vw, 16px);
+      line-height: 1.5;
+    }
+
+    .topics {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .topic {
+      min-height: 66px;
+      padding: 10px 6px;
+      display: grid;
+      align-content: center;
+      gap: 5px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(255,255,255,.045);
+      color: #e4edf2;
+      font-size: 11px;
+      line-height: 1.2;
+    }
+
+    .topic b {
+      color: var(--mint);
+      font-size: 17px;
+      line-height: 1;
+    }
+
+    .cta {
+      width: 100%;
+      min-height: 54px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 13px 16px;
+      border: 0;
+      border-radius: 15px;
+      background: var(--mint);
+      color: #09201d;
+      font-size: 14px;
+      font-weight: 850;
+      letter-spacing: .025em;
+      text-decoration: none;
+      box-shadow: 0 10px 30px rgba(44,200,164,.19);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .cta:active { transform: scale(.985); }
+
+    .timer {
+      margin: -3px 0 0;
+      color: #91a1ae;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .timer strong {
+      color: #d8e4e9;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .disclaimer {
+      margin: 0;
+      max-width: 39ch;
+      color: #8d9ba7;
+      font-size: 10px;
+      line-height: 1.45;
+    }
+
+    .legal-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px 17px;
+      margin-top: 1px;
+    }
+
+    .legal-links button {
+      padding: 3px 0;
+      border: 0;
+      background: none;
+      color: #aebdc7;
+      font: inherit;
+      font-size: 11px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 5;
+      display: grid;
+      place-items: center;
+      padding: 18px;
+      background: rgba(3,8,13,.78);
+      backdrop-filter: blur(8px);
+    }
+
+    .modal[hidden] { display: none; }
+
+    .modal-card {
+      width: min(100%, 480px);
+      max-height: min(78svh, 620px);
+      overflow: auto;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #122130;
+      text-align: left;
+      box-shadow: 0 22px 70px rgba(0,0,0,.4);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .modal h2 { margin: 0; font-size: 20px; }
+    .modal p, .modal li { color: #c0ccd4; font-size: 13px; line-height: 1.55; }
+    .modal p { margin: 10px 0; }
+    .modal ul { padding-left: 20px; }
+
+    .close {
+      width: 34px;
+      height: 34px;
+      flex: 0 0 auto;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: rgba(255,255,255,.06);
+      color: white;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    @media (max-height: 650px) {
+      .content { gap: 8px; }
+      .brand-mark { width: 50px; border-radius: 16px; }
+      .topic { min-height: 56px; }
+      .cta { min-height: 49px; }
+      .intro { font-size: 13px; }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+    <section class="content" aria-labelledby="page-title">
+      <div class="brand-mark" aria-hidden="true">SL</div>
+      <p class="eyebrow">Learn • Understand • Stay Aware</p>
+      <h1 id="page-title">School of Learning</h1>
+      <p class="intro">
+        Explore stock market basics and financial concepts through clear,
+        educational content made for learners across India.
+      </p>
+
+      <div class="topics" aria-label="Learning topics">
+        <div class="topic"><b>01</b><span>Market Basics</span></div>
+        <div class="topic"><b>02</b><span>Charts &amp; Concepts</span></div>
+        <div class="topic"><b>03</b><span>Financial Awareness</span></div>
+      </div>
+
+      <a class="cta" id="joinButton"
+         href="https://t.me/+m1Er9srWtEc1Zjg9"
+         target="_blank" rel="noopener noreferrer">
+        JOIN FREE TELEGRAM CHANNEL <span aria-hidden="true">↗</span>
+      </a>
+
+      <p class="timer" aria-live="polite">
+        Telegram par redirect ho raha hai <strong id="countdown">5</strong> sec mein
+      </p>
+
+      <p class="disclaimer">
+        Educational content only. This is not investment advice or a recommendation.
+        Markets involve risk; please make independent, informed decisions.
+      </p>
+
+      <nav class="legal-links" aria-label="Legal information">
+        <button type="button" data-open="privacy">Privacy Policy</button>
+        <button type="button" data-open="terms">Terms</button>
+        <button type="button" data-open="disclaimer">Disclaimer</button>
+      </nav>
+    </section>
+  </main>
+
+  <div class="modal" id="legalModal" hidden role="dialog" aria-modal="true"
+       aria-labelledby="modalTitle">
+    <section class="modal-card">
+      <div class="modal-head">
+        <h2 id="modalTitle">Information</h2>
+        <button class="close" type="button" aria-label="Close">×</button>
+      </div>
+      <div id="modalBody"></div>
+    </section>
+  </div>
+
+  <script>
+    const telegramURL = "https://t.me/+m1Er9srWtEc1Zjg9";
+    const joinButton = document.getElementById("joinButton");
+    const countdown = document.getElementById("countdown");
+
+    // CTA click par Subscribe event fire hota hai.
+    // CTA link turant Telegram kholta hai; countdown apna kaam jaari rakhta hai.
+    joinButton.addEventListener("click", function () {
+      if (typeof window.fbq === "function") {
+        window.fbq("track", "Subscribe");
+      }
+    });
+
+    let secondsLeft = 5;
+    const redirectTimer = window.setInterval(function () {
+      secondsLeft -= 1;
+      countdown.textContent = String(Math.max(secondsLeft, 0));
+
+      if (secondsLeft <= 0) {
+        window.clearInterval(redirectTimer);
+        window.location.href = telegramURL;
+      }
+    }, 1000);
+
+    const legalContent = {
+      privacy: {
+        title: "Privacy Policy",
+        html: `
+          <p>School of Learning is an educational information page. We do not ask for sensitive personal or financial information on this page.</p>
+          <p>The Meta Pixel may collect page and interaction data according to Meta’s settings and policies. Telegram is a separate service; when you open it, its own privacy policy and settings apply.</p>
+          <p>Please avoid sharing account passwords, OTPs, bank details, or other sensitive information in public groups. For privacy-related requests, use the contact details provided by the channel administrator.</p>
+        `
+      },
+      terms: {
+        title: "Terms of Use",
+        html: `
+          <p>Content shared through this page and its linked community is intended for general educational and informational purposes.</p>
+          <ul>
+            <li>Use the material at your own discretion and verify information independently.</li>
+            <li>No specific investment, trading, or financial outcome is promised.</li>
+            <li>Do not treat community posts as personalised financial advice.</li>
+            <li>Telegram access and community participation are subject to Telegram’s terms and the channel administrator’s rules.</li>
+          </ul>
+        `
+      },
+      disclaimer: {
+        title: "Disclaimer",
+        html: `
+          <p>Stock market and other financial instruments involve risk, including possible loss of capital. Past performance does not guarantee future results.</p>
+          <p>School of Learning provides general educational content only. It is not a recommendation to buy, sell, or hold any security.</p>
+          <p>Consider your circumstances and consult a suitably qualified professional before making financial decisions.</p>
+        `
+      }
+    };
+
+    const modal = document.getElementById("legalModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalBody = document.getElementById("modalBody");
+
+    document.querySelectorAll("[data-open]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        const section = legalContent[button.dataset.open];
+        modalTitle.textContent = section.title;
+        modalBody.innerHTML = section.html;
+        modal.hidden = false;
+      });
+    });
+
+    function closeModal() {
+      modal.hidden = true;
+    }
+
+    modal.querySelector(".close").addEventListener("click", closeModal);
+
+    modal.addEventListener("click", function (event) {
+      if (event.target === modal) closeModal();
+    });
+
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && !modal.hidden) closeModal();
+    });
+  </script>
+</body>
+</html>
